@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBC 6 Minute English × Futures Thinking｜互動學習總目錄</title>
+  <style>
+    :root {
+      --navy: #1b4965;
+      --navy-dark: #133449;
+      --teal: #2a9d8f;
+      --teal-soft: #e6f6f4;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #245f82 100%);
+      color: #fff;
+      padding: 2.25rem 1.25rem 2rem;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3.5vw, 2.05rem);
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      max-width: 640px;
+    }
+    main {
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .filters {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 280px;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--card);
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card.ready:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(27, 73, 101, 0.08);
+    }
+    .card.upcoming {
+      opacity: 0.78;
+      background: #fbfcfd;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+    .ep-date {
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .badge-ready {
+      background: var(--teal-soft);
+      color: #16655c;
+    }
+    .badge-upcoming {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .card h2 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1.1rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.65rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .cta-ready {
+      background: var(--navy);
+      color: #fff;
+    }
+    .cta-ready:hover {
+      background: var(--navy-dark);
+    }
+    .cta-disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .empty {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 0 1.25rem 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">用讀的 EngLearning</span>
+      <h1>BBC 6 Minute English × Futures Thinking</h1>
+      <p class="subtitle">雙口音（RP 英式 / GA 美式）Audio Sprite、0.70×–1.25× 變速與 A-B 循環、IELTS 閱讀五策略標記與三階互動練習。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="篩選集數狀態">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部集數</button>
+        <button type="button" class="filter-btn" data-filter="ready" aria-pressed="false">已上線</button>
+        <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">規劃中</button>
+      </div>
+      <input type="search" id="search-input" class="search-box" placeholder="搜尋主題或關鍵字..." aria-label="搜尋集數" />
+    </div>
+
+    <div id="episode-grid" class="grid"></div>
+  </main>
+
+  <footer>
+    點選任一「已上線」集數即可直接收聽與練習（支援手機 Safari / Chrome 與電腦瀏覽器）。
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 之後每次新增一集，只要在下面 EPISODES 陣列多加一筆物件即可（不用改 HTML）
+    // =========================================================================
+    const EPISODES = [
+      {
+        id: "240222-feed-your-brain",
+        date: "2024-02-22",
+        title: "Feed Your Brain（餵養你的大腦）",
+        summary: "從血糖雲霄飛車與大腦耗能 20%，延伸到備餐習慣、營養平權與長期認知健康。",
+        tags: ["RP / GA 雙口音", "IELTS 五策略", "CEFR 詞彙", "三階測驗"],
+        path: "./episodes/240222-feed-your-brain/",
+        status: "ready" // "ready" = 已上線可點；"upcoming" = 規劃中
+      },
+      {
+        id: "talking-at-the-table",
+        date: "規劃中",
+        title: "Talking at the Table（餐桌上的對話）",
+        summary: "探討家庭餐桌角色標籤、溝通儀式與跨世代互動習慣。",
+        tags: ["BBC 6 Minute English", "IELTS 五策略"],
+        path: "./episodes/talking-at-the-table/",
+        status: "upcoming"
+      },
+      {
+        id: "dancing-for-the-brain",
+        date: "規劃中",
+        title: "Dancing for the Brain（為大腦而舞）",
+        summary: "從肢體節奏與發散思維切入，探討舞蹈對情緒釋放與大腦活化的長期影響。",
+        tags: ["BBC 6 Minute English", "IELTS 五策略"],
+        path: "./episodes/dancing-for-the-brain/",
+        status: "upcoming"
+      },
+      {
+        id: "e-rickshaws-driving-away-pollution",
+        date: "規劃中",
+        title: "E-rickshaws Driving Away Pollution（電動三輪車減汙）",
+        summary: "觀察印度電動二輪與三輪車普及，延伸探討綠色交通轉型與城市空汙治理。",
+        tags: ["BBC 6 Minute English", "Futures Thinking"],
+        path: "./episodes/e-rickshaws-driving-away-pollution/",
+        status: "upcoming"
+      }
+    ];
+
+    let activeFilter = "all";
+    let keyword = "";
+
+    function renderEpisodes() {
+      const grid = document.getElementById("episode-grid");
+      const q = keyword.trim().toLowerCase();
+      const filtered = EPISODES.filter(ep => {
+        if (activeFilter !== "all" && ep.status !== activeFilter) return false;
+        if (!q) return true;
+        const hay = `${ep.title} ${ep.summary} ${ep.tags.join(" ")} ${ep.date}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">找不到符合條件的集數，請清除搜尋或切換篩選條件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ep => {
+        const isReady = ep.status === "ready";
+        return `
+          <article class="card ${isReady ? "ready" : "upcoming"}">
+            <div>
+              <div class="meta-row">
+                <span class="ep-date">${ep.date}</span>
+                <span class="badge ${isReady ? "badge-ready" : "badge-upcoming"}">${isReady ? "已上線" : "規劃中"}</span>
+              </div>
+              <h2>${ep.title}</h2>
+              <p>${ep.summary}</p>
+              <div class="tags">
+                ${ep.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </div>
+            <a class="cta ${isReady ? "cta-ready" : "cta-disabled"}" href="${isReady ? ep.path : "#"}" ${isReady ? "" : 'aria-disabled="true" tabindex="-1"'}>
+              ${isReady ? "開始學習 →" : "教材製作中"}
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.setAttribute("aria-pressed", String(b.dataset.filter === activeFilter));
+        });
+        renderEpisodes();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      keyword = e.target.value;
+      renderEpisodes();
+    });
+
+    renderEpisodes();
+  </script>
+</body>
+</html>
